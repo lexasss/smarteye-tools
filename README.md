@@ -1,7 +1,8 @@
 # Smart Eye Pro Tools
 
 Smart Eye Pro gaze tracker tools for .NET apps.
-Implements a TCP client that receives gaze data.
+Implements a TCP client that receives gaze data, 
+parses it and exposes planes that the gaze intersects.
 
 ## Usage
 

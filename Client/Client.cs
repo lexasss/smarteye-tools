@@ -8,7 +8,7 @@ namespace SmartEyeTools;
 
 public class Client : IDisposable
 {
-    public HashSet<Data.Id> Requested { get; } = new();
+    public HashSet<Data.Id> Requested { get; } = [];
 
     public bool IsConnected { get; private set; } = false;
 
@@ -90,7 +90,10 @@ public class Client : IDisposable
         var planes = new List<String>();
         foreach (var planName in planeNames)
         {
-            planes.Add(new String() { Ptr = planName.ToCharArray(), Size = (ushort)planName.Length });
+            planes.Add(new String() {
+                Ptr = planName.ToCharArray(),
+                Size = (ushort)planName.Length
+            });
         }
         EmulatedPlanes = planes.ToArray();
     }
@@ -103,15 +106,15 @@ public class Client : IDisposable
 
     // Internal
 
-    static String[] EmulatedPlanes = new String[]
-    {
-            new String() { Ptr = new char[] { 'W', 'i', 'n', 'd', 's', 'h', 'i', 'e', 'l', 'd' }, Size = 10 },
-            new String() { Ptr = new char[] { 'L', 'e', 'f', 't', 'M', 'i', 'r', 'r', 'o', 'r' }, Size = 10 },
-            new String() { Ptr = new char[] { 'L', 'e', 'f', 't', 'D', 'a', 's', 'h', 'b', 'o', 'a', 'r', 'd' }, Size = 13 },
-            new String() { Ptr = new char[] { 'C', 'e', 'n', 't', 'r', 'a', 'l', 'C', 'o', 'n', 's', 'o', 'l', 'e' }, Size = 14 },
-            new String() { Ptr = new char[] { 'R', 'e', 'a', 'r', 'V', 'i', 'e', 'w' }, Size = 8 },
-            new String() { Ptr = new char[] { 'R', 'i', 'g', 'h', 't', 'M', 'i', 'r', 'r', 'o', 'r' }, Size = 11 },
-    };
+    static String[] EmulatedPlanes =
+    [
+            new String() { Ptr = ['W', 'i', 'n', 'd', 's', 'h', 'i', 'e', 'l', 'd'], Size = 10 },
+            new String() { Ptr = ['L', 'e', 'f', 't', 'M', 'i', 'r', 'r', 'o', 'r'], Size = 10 },
+            new String() { Ptr = ['L', 'e', 'f', 't', 'D', 'a', 's', 'h', 'b', 'o', 'a', 'r', 'd'], Size = 13 },
+            new String() { Ptr = ['C', 'e', 'n', 't', 'r', 'a', 'l', 'C', 'o', 'n', 's', 'o', 'l', 'e'], Size = 14 },
+            new String() { Ptr = ['R', 'e', 'a', 'r', 'V', 'i', 'e', 'w'], Size = 8 },
+            new String() { Ptr = ['R', 'i', 'g', 'h', 't', 'M', 'i', 'r', 'r', 'o', 'r'], Size = 11 },
+    ];
 
     readonly TcpClient _client;
 
@@ -208,13 +211,13 @@ public class Client : IDisposable
                     FrameNumber = id,
                     TimeStamp = (ulong)DateTime.Now.Ticks,
                     ClosestWorldIntersection = intersection,
-                    AllWorldIntersections = new WorldIntersection[] { intersection },
+                    AllWorldIntersections = [intersection],
                     FilteredClosestWorldIntersection = intersection,
-                    FilteredAllWorldIntersections = new WorldIntersection[] { intersection },
+                    FilteredAllWorldIntersections = [intersection],
                     EstimatedClosestWorldIntersection = intersection,
-                    EstimatedAllWorldIntersections = new WorldIntersection[] { intersection },
+                    EstimatedAllWorldIntersections = [intersection],
                     FilteredEstimatedClosestWorldIntersection = intersection,
-                    FilteredEstimatedAllWorldIntersections = new WorldIntersection[] { intersection }
+                    FilteredEstimatedAllWorldIntersections = [intersection]
                 };
             }
         }

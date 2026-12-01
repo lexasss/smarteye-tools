@@ -33,7 +33,7 @@ internal struct ItoH16
         B1 = bytes[0];
     }
 
-    public readonly byte[] AsArray => new byte[] { B0, B1 };
+    public readonly byte[] AsArray => [B0, B1];
 }
 
 /// <summary>
@@ -102,7 +102,7 @@ internal struct ItoH32
         B3 = bytes[0];
     }
 
-    public readonly byte[] AsArray => new byte[] { B0, B1, B2, B3 };
+    public readonly byte[] AsArray => [B0, B1, B2, B3];
 }
 
 
@@ -210,5 +210,5 @@ internal struct ItoH64
         B7 = bytes[0];
     }
 
-    public readonly byte[] AsArray => new byte[] { B0, B1, B2, B3, B4, B5, B6, B7 };
+    public readonly byte[] AsArray => [B0, B1, B2, B3, B4, B5, B6, B7];
 }

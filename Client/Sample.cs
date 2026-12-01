@@ -8,7 +8,7 @@ public struct Point2D
 {
     public double X;
     public double Y;
-    public double Distance(Point2D to)
+    public readonly double Distance(Point2D to)
     {
         double dx = X - to.X;
         double dy = Y - to.Y;
@@ -49,7 +49,7 @@ public struct WorldIntersection
     public Point3D WorldPoint;     // intersection point in world coordinates
     public Point3D ObjectPoint;    // intersection point in local object coordinates
     public String ObjectName;      // name of intersected object
-    public readonly int StructSize => 2 * Marshal.SizeOf(typeof(Point3D)) + ObjectName.StructSize;
+    public readonly int StructSize => 2 * Marshal.SizeOf<Point3D>() + ObjectName.StructSize;
 };
 
 public struct Quaternion
@@ -330,7 +330,7 @@ public static class Data
         //0x0200 - 0x0202 cannot be used
     };
 
-    public static Dictionary<Id, Type> Type = new()
+    public static Dictionary<Id, Type> Type { get; } = new()
     {
         //Frame Information
         { Id.FrameNumber, typeof(uint) },

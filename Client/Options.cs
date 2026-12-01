@@ -55,7 +55,7 @@ public class Options
         {
             using var reader = new StreamReader(filename);
             string json = reader.ReadToEnd();
-            _instance = (Options?)JsonSerializer.Deserialize(json, typeof(Options));
+            _instance = JsonSerializer.Deserialize<Options?>(json);
         }
 
         return Instance;

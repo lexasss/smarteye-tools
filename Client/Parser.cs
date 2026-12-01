@@ -11,7 +11,11 @@ internal static class Parser
 {
     public static PacketHeader ReadHeader(NetworkStream stream)
     {
-        PacketHeader header = new() { SyncId = 0x44504553, PacketType = 4, Length = 0 };
+        PacketHeader header = new() { 
+            SyncId = 0x44504553, 
+            PacketType = 4, 
+            Length = 0
+        };
 
         byte[] buffer = new byte[16];
         int offset = 0;
@@ -76,7 +80,10 @@ internal static class Parser
         return data;
     }
 
-    public static Dictionary<Data.Id, object>? ReadDataRequested(NetworkStream stream, ushort length, HashSet<Data.Id> requests)
+    public static Dictionary<Data.Id, object>? ReadDataRequested(
+        NetworkStream stream,
+        ushort length,
+        HashSet<Data.Id> requests)
     {
         var dict = new Dictionary<Data.Id, object>();
 
@@ -109,7 +116,7 @@ internal static class Parser
 
     // Internal 
 
-    static readonly char[] HEADER_START = new char[] { 'S', 'E', 'P', 'D', '\x00', '\x04' };
+    static readonly char[] HEADER_START = ['S', 'E', 'P', 'D', '\x00', '\x04'];
 
     private static int ReadSubHeader(NetworkStream stream, out SubPacketHeader subHeader)
     {
@@ -650,7 +657,7 @@ internal static class Parser
 
     private static Point3D DecodePoint3D(byte[] data)
     {
-        Debug.Assert(data.Length == Marshal.SizeOf(typeof(Point3D)));
+        Debug.Assert(data.Length == Marshal.SizeOf<Point3D>());
         return new Point3D()
         {
             X = new ItoH64(data[0..8]).Float,
@@ -661,7 +668,7 @@ internal static class Parser
 
     private static Point2D DecodePoint2D(byte[] data)
     {
-        Debug.Assert(data.Length == Marshal.SizeOf(typeof(Point2D)));
+        Debug.Assert(data.Length == Marshal.SizeOf<Point2D>());
         return new Point2D()
         {
             X = new ItoH64(data[0..8]).Float,
@@ -671,7 +678,7 @@ internal static class Parser
 
     private static Vector3D DecodeVector3D(byte[] data)
     {
-        Debug.Assert(data.Length == Marshal.SizeOf(typeof(Vector3D)));
+        Debug.Assert(data.Length == Marshal.SizeOf<Vector3D>());
         return new Vector3D()
         {
             X = new ItoH64(data[0..8]).Float,
@@ -682,7 +689,7 @@ internal static class Parser
 
     private static Quaternion DecodeQuaternion(byte[] data)
     {
-        Debug.Assert(data.Length == Marshal.SizeOf(typeof(Quaternion)));
+        Debug.Assert(data.Length == Marshal.SizeOf<Quaternion>());
         return new Quaternion()
         {
             W = new ItoH64(data[0..8]).Float,
@@ -696,7 +703,7 @@ internal static class Parser
     {
         var count = new ItoH16(data[..2]).UInt;
 
-        int point3DSize = Marshal.SizeOf(typeof(Point3D));
+        int point3DSize = Marshal.SizeOf<Point3D>();
         var result = new List<WorldIntersection>();
 
         int offset = 2;
@@ -741,7 +748,7 @@ internal static class Parser
 
     private static UserMarker DecodeMarker(byte[] data)
     {
-        Debug.Assert(data.Length == Marshal.SizeOf(typeof(UserMarker)));
+        Debug.Assert(data.Length == Marshal.SizeOf<UserMarker>());
         return new UserMarker()
         {
             Error = new ItoH32(data[..4]).Int,
